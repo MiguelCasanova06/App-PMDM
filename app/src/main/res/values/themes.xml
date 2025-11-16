@@ -1,0 +1,22 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.AppEntrenamiento" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorOnPrimary">@color/text_primary</item>
+        <item name="android:colorBackground">@color/white</item>
+        <item name="colorOnBackground">@color/white</item>
+
+        <!-- Estilo global de botones: outlined con borde azul claro -->
+        <item name="materialButtonStyle">@style/Widget.App.MaterialButton.OutlinedBlue</item>
+    </style>
+
+    <style name="Theme.AppEntrenamiento" parent="Base.Theme.AppEntrenamiento" />
+    ç
+    <style name="Widget.App.MaterialButton.OutlinedBlue" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="strokeColor">@color/accent_blue</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="backgroundTint">@color/white</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+</resources>

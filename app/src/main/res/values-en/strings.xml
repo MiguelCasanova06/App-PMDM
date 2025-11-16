@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">IronTrack</string>
+
+    //iconos navegation bar
+    <string name="ic_home">Home</string>
+    <string name="ic_results">Results</string>
+    <string name="ic_calendar">Calendar</string>
+    <string name="ic_acercaDe">About</string>
+    <string name="ic_anadir">Add exercise</string>
+    <string name="Bienvenida">Welcome!</string>
+    <string name="RegistrarPeso">Record weight</string>
+    <string name="PesoCorporal">Body weight (kg)</string>
+    <string name="IniciarEntrenamiento">Start training</string>
+    <string name="subtituloMenu">Start your session and register your details</string>
+    <string name="PesoHelper">Enter your weight in kg</string>
+    <string name="Accion_GuardarPeso">Save weight</string>
+    <string name="PesoRegistrado">Weight recorded: %1$s kg</string>
+    <string name="ErrorNumeroInvalido">Please enter a valid number</string>
+    <string name="ErrorPesoVacio">Please enter your weight</string>
+    <string name="subtituloInicio">Your training partner</string>
+    <string name="entrena">Train</string>
+    <string name="progresa">Progress</string>
+    <string name="alcanza">Reaches</string>
+    <string name="btnComenzar">BEGIN</string>
+    <string name="calendario">Training schedule</string>
+    <string name="diaEntrenamiento">Days with training</string>
+    <string name="sinEntrenamientos">No training sessions recorded</string>
+    <string name="descripcionApp">IronTrack is a workout tracking app designed to help you record and monitor your progress at the gym.</string>
+    <string name="caracteristicas">Characteristics</string>
+    <string name="descCaracteristicas">• Exercise log  • Predefined routines  • Weight tracking  • Workout calendar</string>
+    <string name="desarrollador">Developed by Miguel Casanova</string>
+    <string name="filtrarFecha">Filter by date</string>
+    <string name="seleccionarFecha">Select Date</string>
+    <string name="limpiar">Clean</string>
+
+</resources>

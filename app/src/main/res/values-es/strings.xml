@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">IronTrack</string>
+
+
+    //iconos navegation bar
+    <string name="ic_home">Inicio</string>
+    <string name="ic_results">Resultados</string>
+    <string name="ic_calendar">Calendario</string>
+    <string name="ic_acercaDe">Acerca de</string>
+    <string name="ic_anadir">Añadir ejercicio</string>
+    <string name="Bienvenida">¡Bienvenido!</string>
+    <string name="RegistrarPeso">Registrar peso</string>
+    <string name="PesoCorporal">Peso corporal (kg)</string>
+    <string name="IniciarEntrenamiento">Iniciar entrenamiento</string>
+    <string name="subtituloMenu">Empieza tu sesión y registra tus datos</string>
+    <string name="PesoHelper">Introduce tu peso en kg</string>
+    <string name="Accion_GuardarPeso">Guardar peso</string>
+    <string name="PesoRegistrado">Peso registrado: %1$s kg</string>
+    <string name="ErrorNumeroInvalido">Por favor, introduce un número válido</string>
+    <string name="ErrorPesoVacio">Por favor, introduce tu peso</string>
+    <string name="subtituloInicio">Tu compañero de entrenamiento</string>
+    <string name="entrena">Entrena</string>
+    <string name="progresa">Progresa</string>
+    <string name="alcanza">Alcanza</string>
+    <string name="btnComenzar">COMENZAR</string>
+    <string name="calendario">Calendario de entrenamiento</string>
+    <string name="diaEntrenamiento">Dias con entrenamiento</string>
+    <string name="sinEntrenamientos">No hay entrenamientos registrados</string>
+    <string name="descripcionApp">IronTrack es una aplicación de seguimiento de entrenamientos diseñada para ayudarte a registrar y monitorear tu progreso en el gimnasio.</string>
+    <string name="caracteristicas">Caracteristicas</string>
+    <string name="descCaracteristicas">• Registro de ejercicios                                        • Rutinas predefinidas                                        • Seguimiento de peso                                        • Calendario de entrenamientos</string>
+    <string name="desarrollador">Desarrollado por Miguel Casanova</string>
+    <string name="filtrarFecha">Filtrar por fecha</string>
+    <string name="seleccionarFecha">Seleccionar Fecha</string>
+    <string name="limpiar">Limpiar</string>
+
+</resources>
+
