@@ -18,6 +18,9 @@
     <string name="PesoRegistrado">Peso registrado: %1$s kg</string>
     <string name="ErrorNumeroInvalido">Por favor, introduce un número válido</string>
     <string name="ErrorPesoVacio">Por favor, introduce tu peso</string>
+    <string name="filtros_resultados">Filtros para Resultados</string>
+    <string name="mostrar_pesos">Mostrar pesos corporales</string>
+    <string name="mostrar_entrenamientos">Mostrar entrenamientos</string>
     <string name="subtituloInicio">Tu compañero de entrenamiento</string>
     <string name="entrena">Entrena</string>
     <string name="progresa">Progresa</string>
@@ -33,6 +36,16 @@
     <string name="filtrarFecha">Filtrar por fecha</string>
     <string name="seleccionarFecha">Seleccionar Fecha</string>
     <string name="limpiar">Limpiar</string>
+    <string name="entrenamientoHoy">Entrenamiento de Hoy</string>
+    <string name="motivacion">¡Vamos a darlo todo!</string>
+    <string name="sinEjercicios">Aún no hay ejercicios</string>
+    <string name="anadePrimerEjercicio">Añade tu primer ejercicio\\npara empezar</string>
+    <string name="finalizarEntrenamiento">Finalizar Entrenamiento</string>
+    <string name="nombreEjercicio">Nombre del Ejercicio</string>
+    <string name="hintSeries">Series</string>
+    <string name="hintReps">Reps</string>
+    <string name="hintPesoKg">Peso (kg)</string>
+    <string name="pesoCorporalRegistrado">Peso Corporal Registrado</string>
 
 </resources>
 

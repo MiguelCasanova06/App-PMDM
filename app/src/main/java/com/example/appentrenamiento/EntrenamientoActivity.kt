@@ -1,6 +1,5 @@
 package com.example.appentrenamiento
 
-import android.content.Context
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.viewModels
@@ -17,10 +16,7 @@ import com.example.appentrenamiento.modelo.SesionEntrenamiento
 import com.example.appentrenamiento.viewmodel.EjerciciosViewModel
 import com.example.appentrenamiento.viewmodel.EntrenamientoRealizadoViewModel
 import com.example.appentrenamiento.viewmodel.SesionEntrenamientoViewModel
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
-import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Calendar
 
 class EntrenamientoActivity : AppCompatActivity() {
 
@@ -100,13 +96,13 @@ class EntrenamientoActivity : AppCompatActivity() {
      * Obtiene el nombre de la rutina según el día
      */
     private fun obtenerNombreRutinaPorDia(): String {
-        val diaSemana = java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_WEEK)
+        val diaSemana = Calendar.getInstance().get(Calendar.DAY_OF_WEEK)
         return when (diaSemana) {
-            java.util.Calendar.MONDAY -> "Pecho y Tríceps"
-            java.util.Calendar.TUESDAY -> "Espalda y Bíceps"
-            java.util.Calendar.WEDNESDAY -> "Piernas"
-            java.util.Calendar.THURSDAY -> "Hombros y Abdominales"
-            java.util.Calendar.FRIDAY -> "Full Body"
+            Calendar.MONDAY -> "Pecho y Tríceps"
+            Calendar.TUESDAY -> "Espalda y Bíceps"
+            Calendar.WEDNESDAY -> "Piernas"
+            Calendar.THURSDAY -> "Hombros y Abdominales"
+            Calendar.FRIDAY -> "Full Body"
             else -> "Rutina Variada"
         }
     }
@@ -173,39 +169,10 @@ class EntrenamientoActivity : AppCompatActivity() {
                 }
             }
 
-            // Guardar la fecha del entrenamiento para marcarla en el calendario
-            saveTrainingDate()
-
             Toast.makeText(this, "Entrenamiento guardado con éxito", Toast.LENGTH_LONG).show()
             finish()
         } else {
             Toast.makeText(this, "No hay ejercicios completados para guardar", Toast.LENGTH_SHORT).show()
         }
-    }
-
-    /**
-     * Guarda la fecha actual del entrenamiento en SharedPreferences
-     * para mostrarla marcada en el calendario
-     */
-    private fun saveTrainingDate() {
-        val sharedPref = getSharedPreferences("training_data", Context.MODE_PRIVATE)
-        val editor = sharedPref.edit()
-
-        // Obtener fecha actual en formato yyyy-MM-dd
-        val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-        val currentDate = dateFormat.format(Date())
-
-        // Obtener entrenamientos existentes
-        val trainingsJson = sharedPref.getString("training_dates", "[]")
-        val gson = Gson()
-        val type = object : TypeToken<MutableSet<String>>() {}.type
-        val trainingDates: MutableSet<String> = gson.fromJson(trainingsJson, type) ?: mutableSetOf()
-
-        // Añadir fecha actual
-        trainingDates.add(currentDate)
-
-        // Guardar
-        editor.putString("training_dates", gson.toJson(trainingDates))
-        editor.apply()
     }
 }

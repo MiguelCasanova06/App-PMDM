@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5"
+    android:background="@color/background_light"
     tools:context=".EntrenamientoActivity">
 
     <LinearLayout
@@ -23,7 +23,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Entrenamiento de Hoy"
+            android:text="@string/entrenamientoHoy"
             android:textSize="24sp"
             android:textStyle="bold"
             android:textColor="@android:color/white"
@@ -32,7 +32,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="¡Vamos a darlo todo!"
+            android:text="@string/motivacion"
             android:textSize="14sp"
             android:textColor="@android:color/white"
             android:alpha="0.9"
@@ -84,16 +84,16 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Aún no hay ejercicios"
+                android:text="@string/sinEjercicios"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                android:textColor="#424242"
+                android:textColor="@color/text_dark"
                 android:gravity="center" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Añade tu primer ejercicio\npara empezar"
+                android:text="@string/anadePrimerEjercicio"
                 android:textSize="14sp"
                 android:textColor="@color/text_secondary"
                 android:layout_marginTop="8dp"
@@ -112,7 +112,7 @@
         android:layout_marginBottom="16dp"
         android:background="@drawable/rounded_button_background"
         android:elevation="4dp"
-        android:text="Finalizar Entrenamiento"
+        android:text="@string/finalizarEntrenamiento"
         android:textColor="@color/accent_blue"
         android:textSize="16sp"
         android:textStyle="bold"

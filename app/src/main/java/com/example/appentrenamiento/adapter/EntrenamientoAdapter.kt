@@ -1,28 +1,25 @@
 package com.example.appentrenamiento.adapter
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.appentrenamiento.R
+import com.example.appentrenamiento.databinding.ItemEntrenamientoEjercicioBinding
 import com.example.appentrenamiento.modelo.Ejercicios
 
 class EntrenamientoAdapter : RecyclerView.Adapter<EntrenamientoAdapter.EntrenamientoViewHolder>() {
 
     private var listaEjercicios = emptyList<Ejercicios>()
 
-    inner class EntrenamientoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val nombreEjercicio: TextView = itemView.findViewById(R.id.text_exercise_name)
-        val seriesEditText: EditText = itemView.findViewById(R.id.edit_text_sets)
-        val repsEditText: EditText = itemView.findViewById(R.id.edit_text_reps)
-        val pesoEditText: EditText = itemView.findViewById(R.id.edit_text_weight)
+    inner class EntrenamientoViewHolder(private val binding: ItemEntrenamientoEjercicioBinding) : RecyclerView.ViewHolder(binding.root) {
+        val nombreEjercicio = binding.textExerciseName
+        val seriesEditText = binding.editTextSets
+        val repsEditText = binding.editTextReps
+        val pesoEditText = binding.editTextWeight
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EntrenamientoViewHolder {
-        val itemView = LayoutInflater.from(parent.context).inflate(R.layout.item_entrenamiento_ejercicio, parent, false)
-        return EntrenamientoViewHolder(itemView)
+        val binding = ItemEntrenamientoEjercicioBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return EntrenamientoViewHolder(binding)
     }
 
     override fun onBindViewHolder(holder: EntrenamientoViewHolder, position: Int) {

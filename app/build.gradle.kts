@@ -53,6 +53,7 @@ dependencies {
     kapt("androidx.room:room-compiler:2.8.3")
     implementation("androidx.fragment:fragment-ktx:1.8.9")
     implementation("com.google.code.gson:gson:2.10.1")
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)

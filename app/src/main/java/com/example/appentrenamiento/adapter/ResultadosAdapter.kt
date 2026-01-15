@@ -1,11 +1,10 @@
 package com.example.appentrenamiento.adapter
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.appentrenamiento.R
+import com.example.appentrenamiento.databinding.ItemPesoCorporalBinding
+import com.example.appentrenamiento.databinding.ItemResultadoEntrenamientoBinding
 import com.example.appentrenamiento.modelo.Ejercicios
 import com.example.appentrenamiento.modelo.EntrenamientoRealizado
 import com.example.appentrenamiento.modelo.EntrenamientoConEjercicio
@@ -27,15 +26,15 @@ class ResultadosAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private var usarRelacion = false
     private var usarItemsMultiples = false
 
-    inner class EntrenamientoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val nombreEjercicio: TextView = itemView.findViewById(R.id.text_exercise_name)
-        val detallesEntrenamiento: TextView = itemView.findViewById(R.id.text_workout_details)
-        val fechaEntrenamiento: TextView = itemView.findViewById(R.id.text_workout_date)
+    inner class EntrenamientoViewHolder(private val binding: ItemResultadoEntrenamientoBinding) : RecyclerView.ViewHolder(binding.root) {
+        val nombreEjercicio = binding.textExerciseName
+        val detallesEntrenamiento = binding.textWorkoutDetails
+        val fechaEntrenamiento = binding.textWorkoutDate
     }
 
-    inner class PesoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val pesoValor: TextView = itemView.findViewById(R.id.text_peso_valor)
-        val pesoFecha: TextView = itemView.findViewById(R.id.text_peso_fecha)
+    inner class PesoViewHolder(private val binding: ItemPesoCorporalBinding) : RecyclerView.ViewHolder(binding.root) {
+        val pesoValor = binding.textPesoValor
+        val pesoFecha = binding.textPesoFecha
     }
 
     override fun getItemViewType(position: Int): Int {
@@ -52,12 +51,12 @@ class ResultadosAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return when (viewType) {
             VIEW_TYPE_PESO -> {
-                val itemView = LayoutInflater.from(parent.context).inflate(R.layout.item_peso_corporal, parent, false)
-                PesoViewHolder(itemView)
+                val binding = ItemPesoCorporalBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+                PesoViewHolder(binding)
             }
             else -> {
-                val itemView = LayoutInflater.from(parent.context).inflate(R.layout.item_resultado_entrenamiento, parent, false)
-                EntrenamientoViewHolder(itemView)
+                val binding = ItemResultadoEntrenamientoBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+                EntrenamientoViewHolder(binding)
             }
         }
     }

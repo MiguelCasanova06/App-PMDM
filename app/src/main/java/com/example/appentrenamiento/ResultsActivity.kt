@@ -34,12 +34,26 @@ class ResultsActivity : AppCompatActivity() {
     private var fechaSeleccionada: Long? = null
     private val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
 
+    // Variables para recibir parámetros
+    private var mostrarPesos: Boolean = true
+    private var mostrarEntrenamientos: Boolean = true
+    private var filtroTipo: Int = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
         binding = ActivityResultsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // Recibir parámetros del Intent con getExtra
+        mostrarPesos = intent.getBooleanExtra("MOSTRAR_PESOS", true)
+        mostrarEntrenamientos = intent.getBooleanExtra("MOSTRAR_ENTRENAMIENTOS", true)
+
+        // Recibir parámetros del Bundle
+        intent.extras?.let { bundle ->
+            filtroTipo = bundle.getInt("FILTRO_TIPO", 0)
+        }
 
         binding.bottomNavigation.selectedItemId = R.id.nav_results
 
@@ -112,7 +126,7 @@ class ResultsActivity : AppCompatActivity() {
             }
         }
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
@@ -172,14 +186,18 @@ class ResultsActivity : AppCompatActivity() {
     ) {
         val items = mutableListOf<ItemResultado>()
 
-        // Añadir entrenamientos
-        entrenamientos.forEach { entrenamiento ->
-            items.add(ItemResultado.ItemEntrenamiento(entrenamiento))
+        // Añadir entrenamientos solo si el parámetro lo permite
+        if (mostrarEntrenamientos) {
+            entrenamientos.forEach { entrenamiento ->
+                items.add(ItemResultado.ItemEntrenamiento(entrenamiento))
+            }
         }
 
-        // Añadir pesos
-        pesos.forEach { peso ->
-            items.add(ItemResultado.ItemPeso(peso))
+        // Añadir pesos solo si el parámetro lo permite
+        if (mostrarPesos) {
+            pesos.forEach { peso ->
+                items.add(ItemResultado.ItemPeso(peso))
+            }
         }
 
         // Mostrar en el adapter
@@ -199,7 +217,8 @@ class ResultsActivity : AppCompatActivity() {
         val finDia = calendar.timeInMillis
 
         return pesoCorporalViewModel.data.value?.filter { peso ->
-            peso.fecha >= inicioDia && peso.fecha < finDia
+            val pesoTime = peso.fecha.time
+            pesoTime >= inicioDia && pesoTime < finDia
         } ?: emptyList()
     }
 }

@@ -16,7 +16,7 @@ sealed class ItemResultado {
     data class ItemPeso(
         val pesoCorporal: PesoCorporal
     ) : ItemResultado() {
-        override val fecha: Long = pesoCorporal.fecha
+        override val fecha: Long = pesoCorporal.fecha.time
     }
 }
 

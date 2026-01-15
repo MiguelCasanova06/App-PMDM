@@ -42,7 +42,12 @@ class AcercaDeActivity : AppCompatActivity() {
                     true
                 }
                 R.id.nav_results -> {
-                    var intent : Intent = Intent(this, ResultsActivity::class.java)
+                    val intent = Intent(this, ResultsActivity::class.java)
+                    intent.putExtra("MOSTRAR_PESOS", true)
+                    intent.putExtra("MOSTRAR_ENTRENAMIENTOS", true)
+                    val bundle = Bundle()
+                    bundle.putInt("FILTRO_TIPO", 0)
+                    intent.putExtras(bundle)
                     startActivity(intent)
                     true
                 }
@@ -50,7 +55,7 @@ class AcercaDeActivity : AppCompatActivity() {
             }
         }
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets

@@ -32,5 +32,15 @@
     <string name="filtrarFecha">Filter by date</string>
     <string name="seleccionarFecha">Select Date</string>
     <string name="limpiar">Clean</string>
+    <string name="entrenamientoHoy">Today\'s Training</string>
+    <string name="motivacion">Let\'s give it our all!</string>
+    <string name="sinEjercicios">There are no exercises yet</string>
+    <string name="anadePrimerEjercicio">Add your first exercise\\nto get started.</string>
+    <string name="finalizarEntrenamiento">Finish Training</string>
+    <string name="nombreEjercicio">Exercise Name</string>
+    <string name="hintSeries">Series</string>
+    <string name="hintReps">Reps</string>
+    <string name="hintPesoKg">Weight (kg)</string>
+    <string name="pesoCorporalRegistrado">Recorded Body Weight</string>
 
 </resources>

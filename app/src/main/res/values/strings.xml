@@ -1,12 +1,14 @@
 <resources>
     <string name="app_name">IronTrack</string>
 
-
+    <!-- Navegación -->
     <string name="ic_home">Inicio</string>
     <string name="ic_results">Resultados</string>
     <string name="ic_calendar">Calendario</string>
     <string name="ic_acercaDe">Acerca de</string>
     <string name="ic_anadir">Añadir ejercicio</string>
+
+    <!-- Pantalla Menú -->
     <string name="Bienvenida">¡Bienvenido!</string>
     <string name="RegistrarPeso">Registrar peso</string>
     <string name="PesoCorporal">Peso corporal (kg)</string>
@@ -17,24 +19,47 @@
     <string name="PesoRegistrado">Peso registrado: %1$s kg</string>
     <string name="ErrorNumeroInvalido">Por favor, introduce un número válido</string>
     <string name="ErrorPesoVacio">Por favor, introduce tu peso</string>
+    <string name="filtros_resultados">Filtros para Resultados</string>
+    <string name="mostrar_pesos">Mostrar pesos corporales</string>
+    <string name="mostrar_entrenamientos">Mostrar entrenamientos</string>
+
+    <!-- Pantalla Inicio -->
     <string name="subtituloInicio">Tu compañero de entrenamiento</string>
     <string name="entrena">Entrena</string>
     <string name="progresa">Progresa</string>
     <string name="alcanza">Alcanza</string>
     <string name="btnComenzar">COMENZAR</string>
+
+    <!-- Pantalla Calendario -->
     <string name="calendario">Calendario de entrenamiento</string>
     <string name="diaEntrenamiento">Dias con entrenamiento</string>
     <string name="sinEntrenamientos">No hay entrenamientos registrados</string>
+
+    <!-- Pantalla Acerca de -->
     <string name="descripcionApp">IronTrack es una aplicación de seguimiento de entrenamientos diseñada para ayudarte a registrar y monitorear tu progreso en el gimnasio.</string>
     <string name="caracteristicas">Caracteristicas</string>
-    <string name="descCaracteristicas">• Registro de ejercicios
-                                       • Rutinas predefinidas
-                                       • Seguimiento de peso
-                                       • Calendario de entrenamientos</string>
+    <string name="descCaracteristicas">• Registro de ejercicios\n• Rutinas predefinidas\n• Seguimiento de peso\n• Calendario de entrenamientos</string>
     <string name="desarrollador">Desarrollado por Miguel Casanova</string>
+
+    <!-- Pantalla Resultados -->
     <string name="filtrarFecha">Filtrar por fecha</string>
     <string name="seleccionarFecha">Seleccionar Fecha</string>
     <string name="limpiar">Limpiar</string>
 
+    <!-- Pantalla Entrenamiento -->
+    <string name="entrenamientoHoy">Entrenamiento de Hoy</string>
+    <string name="motivacion">¡Vamos a darlo todo!</string>
+    <string name="sinEjercicios">Aún no hay ejercicios</string>
+    <string name="anadePrimerEjercicio">Añade tu primer ejercicio\npara empezar</string>
+    <string name="finalizarEntrenamiento">Finalizar Entrenamiento</string>
+
+    <!-- Item Ejercicio -->
+    <string name="nombreEjercicio">Nombre del Ejercicio</string>
+    <string name="hintSeries">Series</string>
+    <string name="hintReps">Reps</string>
+    <string name="hintPesoKg">Peso (kg)</string>
+
+    <!-- Item Peso Corporal -->
+    <string name="pesoCorporalRegistrado">Peso Corporal Registrado</string>
 
 </resources>

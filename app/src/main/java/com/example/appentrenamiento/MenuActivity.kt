@@ -12,6 +12,7 @@ import com.example.appentrenamiento.conexion.provider.DatabaseProvider
 import com.example.appentrenamiento.databinding.ActivityMenuBinding
 import com.example.appentrenamiento.modelo.PesoCorporal
 import com.example.appentrenamiento.viewmodel.PesoCorporalViewModel
+import java.sql.Date
 
 class MenuActivity : AppCompatActivity() {
 
@@ -37,7 +38,7 @@ class MenuActivity : AppCompatActivity() {
                     val pesoKg = pesoStr.toDouble()
                     val nuevoPeso = PesoCorporal(
                         valor = pesoKg,
-                        fecha = System.currentTimeMillis()
+                        fecha = Date(System.currentTimeMillis())
                     )
                     pesoViewModel.insert(nuevoPeso)
                     Toast.makeText(this, getString(R.string.PesoRegistrado, pesoKg.toString()), Toast.LENGTH_SHORT).show()
@@ -73,7 +74,18 @@ class MenuActivity : AppCompatActivity() {
                     true
                 }
                 R.id.nav_results -> {
+                    // Paso de parámetros usando Intent con putExtra y Bundle
                     val intent = Intent(this, ResultsActivity::class.java)
+
+                    // Parámetros simples con putExtra - valores de los CheckBox
+                    intent.putExtra("MOSTRAR_PESOS", binding.cbMostrarPesos.isChecked)
+                    intent.putExtra("MOSTRAR_ENTRENAMIENTOS", binding.cbMostrarEntrenamientos.isChecked)
+
+                    // Parámetros con Bundle
+                    val bundle = Bundle()
+                    bundle.putInt("FILTRO_TIPO", 0) // 0 = todos, 1 = solo entrenamientos, 2 = solo pesos
+                    intent.putExtras(bundle)
+
                     startActivity(intent)
                     true
                 }
@@ -81,7 +93,7 @@ class MenuActivity : AppCompatActivity() {
             }
         }
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets

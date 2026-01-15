@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
 import com.example.appentrenamiento.modelo.Ejercicios
 import com.example.appentrenamiento.modelo.EntrenamientoRealizado
 import com.example.appentrenamiento.modelo.PesoCorporal
@@ -15,10 +16,10 @@ import com.example.appentrenamiento.modelo.SesionEntrenamiento
 @Database(entities = [Ejercicios::class, PesoCorporal::class, EntrenamientoRealizado::class, SesionEntrenamiento::class], version = 1,
     exportSchema = false
 )
+@TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
 
     // Funciones abstractas para acceder a los DAOs
-    // En tiempo de compilación se crearán las implementaciones automáticamente
     abstract fun ejerciciosDao(): EjerciciosDAO
     abstract fun pesoCorporalDAO(): PesoCorporalDAO
     abstract fun entrenamientoRealizadoDAO(): EntrenamientoRealizadoDAO
